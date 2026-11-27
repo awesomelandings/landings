@@ -77,13 +77,6 @@ s{text-decoration-thickness:2px}
 .hero-proof{list-style:none;margin:34px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22);display:flex;flex-wrap:wrap;gap:10px 36px;font-size:17px;color:rgba(255,255,255,.85)}
 .hero-proof b{font-family:var(--f-dis);font-weight:700;font-size:22px;color:var(--white);margin-right:4px}
 
-.mini-tag{margin:0;background:var(--tag);color:var(--ink);display:inline-grid;grid-template-columns:auto auto;column-gap:5px;padding:10px 16px 9px 14px;border-radius:5px;transform:rotate(-3deg);box-shadow:0 18px 30px -14px rgba(8,10,60,.6);line-height:1}
-.mt-uah{font-family:var(--f-dis);font-weight:900;font-size:56px;letter-spacing:-.04em;line-height:.9}
-.mt-side{display:flex;flex-direction:column;justify-content:flex-start;gap:3px;padding-top:3px}
-.mt-kop{font-family:var(--f-dis);font-weight:800;font-size:22px;line-height:1}
-.mt-cur{font-weight:600;font-size:14px}
-.mini-tag s{grid-column:1/3;font-size:13px;font-weight:500;color:#5b5420;margin-top:5px;text-decoration-thickness:1.5px}
-.mini-tag s::before{content:'без знижки ';text-decoration:none;display:inline-block;margin-right:4px}
 
 @media (min-width:900px){
   .hero{min-height:clamp(640px,100svh,940px);display:flex;align-items:center}
@@ -100,10 +93,6 @@ s{text-decoration-thickness:2px}
   .hero-pic img{width:100%;max-width:560px;margin:0 auto;-webkit-mask-image:radial-gradient(ellipse 70% 72% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 70% 72% at 50% 50%,#000 62%,transparent 100%)}
   .hero-buy{margin-top:4px}
   .h1{font-size:clamp(40px,11.4vw,64px)}
-}
-@media (prefers-reduced-motion:no-preference){
-  .mini-tag{animation:tagIn .7s cubic-bezier(.2,1.4,.4,1) .35s both}
-  @keyframes tagIn{from{opacity:0;transform:translateY(-18px) rotate(6deg) scale(1.08)}to{opacity:1;transform:rotate(-3deg)}}
 }
 
 /* sections */
@@ -195,15 +184,13 @@ s{text-decoration-thickness:2px}
 .var-pic{background:var(--tile);border-radius:20px;overflow:hidden;margin-bottom:18px}
 .var h3{font-family:var(--f-dis);font-weight:700;font-size:22px;line-height:1.25;letter-spacing:-.01em;margin:0 0 6px}
 .var-what{color:var(--ink-2);font-size:18px;line-height:1.45;margin:0 0 14px}
-.var-price{font-family:var(--f-dis);font-weight:800;font-size:26px;letter-spacing:-.02em;margin:auto 0 14px}
-.var .btn{align-self:flex-start}
+.var .btn{align-self:flex-start;margin-top:auto}
 .vars-note{font-size:16px;color:var(--ink-2);margin:36px 0 0;max-width:70ch}
 @media (max-width:559px){
   .var{display:grid;grid-template-columns:120px 1fr;column-gap:16px}
   .var-pic{grid-row:1/5;margin:0;border-radius:14px;align-self:start}
   .var h3{font-size:19px}
   .var-what{font-size:16px;margin-bottom:8px}
-  .var-price{margin:0 0 10px;font-size:22px}
   .var .btn{font-size:16px;padding:12px 18px}
 }
 
@@ -250,11 +237,9 @@ s{text-decoration-thickness:2px}
 .tag{background:var(--tag);color:var(--ink);width:min(100%,460px);padding:22px 28px 20px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 40px 70px -28px rgba(6,8,50,.75)}
 .tag p{margin:0}
 .tag-name{font-weight:600;font-size:17px;line-height:1.3;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.tag-price{display:flex;align-items:flex-start;gap:8px;padding:14px 0 6px}
-.tag-uah{font-family:var(--f-dis);font-weight:900;font-size:clamp(88px,10.4vw,138px);line-height:.86;letter-spacing:-.05em}
-.tag-side{display:flex;flex-direction:column;gap:6px;padding-top:8px}
-.tag-kop{font-family:var(--f-dis);font-weight:800;font-size:clamp(32px,3.5vw,46px);line-height:1;letter-spacing:-.03em}
-.tag-cur{font-weight:700;font-size:22px}
+.tag-days{display:flex;align-items:baseline;gap:12px;padding:18px 0 8px}
+.tag-uah{font-family:var(--f-dis);font-weight:900;font-size:clamp(64px,7.2vw,100px);line-height:.86;letter-spacing:-.05em}
+.tag-cur{font-family:var(--f-dis);font-weight:800;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.02em}
 .tag-old{font-size:17px;color:#4b4519}
 .tag-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:14px!important;padding-top:12px;border-top:1px solid rgba(20,24,50,.3);font-size:15px;font-weight:600}
 .tag-code{width:110px;height:30px;flex:none;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px,var(--ink) 12px 13px,transparent 13px 16px)}

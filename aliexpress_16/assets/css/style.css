@@ -81,10 +81,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 @keyframes wipe{to{clip-path:inset(-10% -2% -10% 0)}}
 .lead{font-size:21px;line-height:1.5;max-width:31em;color:var(--milk-dim);margin-bottom:34px}
 .buy{display:flex;align-items:center;flex-wrap:wrap;gap:18px 30px}
-.price{display:flex;flex-direction:column;line-height:1}
 .p-now{display:inline-flex;align-items:flex-start;gap:.08em;font:900 54px/1 var(--f-dis);color:var(--sun);letter-spacing:-.02em}
 .p-side{display:flex;flex-direction:column;gap:.14em;margin-top:.1em;font-size:.4em;letter-spacing:0}
-.price s{font-size:17px;color:var(--milk-dim);margin-top:8px}
 .buy-note{font-size:16px;color:var(--milk-dim);margin-top:20px}
 .hero-pic{align-self:end;justify-self:center;width:100%;max-width:540px;margin-bottom:-40px}
 .hero-pic img{width:100%;-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%)}
@@ -177,9 +175,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .var-main{border-color:var(--ink);box-shadow:8px 8px 0 var(--sun)}
 .var img{width:100%;max-width:420px;align-self:center;margin-bottom:12px;mix-blend-mode:multiply}
 .var h3{font-size:26px;margin-bottom:8px}
-.var-price{margin-bottom:16px}
-.var-price b{font:900 32px/1.1 var(--f-dis)}
-.var-price s{color:var(--ink-dim);font-size:16px;margin-left:8px}
 .var ul{margin-bottom:26px}
 .var li{position:relative;padding:7px 0 7px 26px;color:var(--ink-dim)}
 .var li::before{content:"";position:absolute;left:2px;top:.85em;width:11px;height:11px;border-radius:50%;border:3px solid var(--pink-ink)}

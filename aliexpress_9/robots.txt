@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://awesomelandings.online/sitemap.xml
+Sitemap: https://awesomelandings.online/aliexpress_9/sitemap.xml

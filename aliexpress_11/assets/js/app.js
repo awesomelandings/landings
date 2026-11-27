@@ -8,7 +8,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* mobile dock: visible after the hero price, hidden near the order blocks */
+  /* mobile dock: visible after the hero CTA, hidden near the order blocks */
   var dock = document.getElementById('dock');
   var heroBuy = document.querySelector('.hero-buy');
   if (dock && heroBuy && 'IntersectionObserver' in window) {
@@ -27,7 +27,7 @@
       es.forEach(function (e) { if (e.isIntersecting) nearOrder.add(e.target); else nearOrder.delete(e.target); });
       sync();
     }, { rootMargin: '0px 0px -30% 0px' });
-    ['tsina', 'zamovyty'].forEach(function (id) { var n = document.getElementById(id); if (n) io.observe(n); });
+    ['dostavka', 'zamovyty'].forEach(function (id) { var n = document.getElementById(id); if (n) io.observe(n); });
   }
 
   /* seven weeks of one dust bag */

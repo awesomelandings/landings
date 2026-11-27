@@ -1,14 +1,14 @@
 (function () {
   'use strict';
 
-  var AE = 'https://www.aliexpress.com/item/1005012561811189.html?pdp_ext_f=';
-  var SHIP = 5255.96;
+  var TRACK = 'https://rzekl.com/g/1e8d114494d1fa759ae116525dc3e8/?ulp=';
+  var AE = TRACK + encodeURIComponent('https://www.aliexpress.com/item/1005012561811189.html') + '?pdp_ext_f=';
   var MODELS = [
-    { id: '3', kw: '3', w: 3000, start: 'ручний старт', price: 14011.32, sku: '12000058735718131' },
-    { id: '3.5', kw: '3,5', w: 3500, start: 'електростарт', price: 15102.70, sku: '12000058735718132' },
-    { id: '5.5', kw: '5,5', w: 5500, start: 'електростарт', price: 30980.42, sku: '12000058735718133' },
-    { id: '6.5', kw: '6,5', w: 6500, start: 'електростарт', price: 32538.84, sku: '12000058735718134' },
-    { id: '8', kw: '8', w: 8000, start: 'ручний старт', price: 38764.40, sku: '12000058735718135' }
+    { id: '3', kw: '3', w: 3000, start: 'ручний старт', sku: '12000058735718131' },
+    { id: '3.5', kw: '3,5', w: 3500, start: 'електростарт', sku: '12000058735718132' },
+    { id: '5.5', kw: '5,5', w: 5500, start: 'електростарт', sku: '12000058735718133' },
+    { id: '6.5', kw: '6,5', w: 6500, start: 'електростарт', sku: '12000058735718134' },
+    { id: '8', kw: '8', w: 8000, start: 'ручний старт', sku: '12000058735718135' }
   ];
   MODELS.forEach(function (m) {
     m.cont = m.w * 0.9;
@@ -61,7 +61,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var nbsp = ' ';
   function num(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, nbsp); }
-  function uah(n) { return num(n) + nbsp + 'грн'; }
   function byId(id) { for (var i = 0; i < MODELS.length; i++) if (MODELS[i].id === id) return MODELS[i]; return MODELS[0]; }
 
   /* header + dock */
@@ -107,19 +106,28 @@
     if (sched) sched.classList.add('run');
   }
 
+  /* receipt ETA: ground line takes 54-69 days, counted from today */
+  var eta = $('#rEta');
+  if (eta) {
+    var dm = function (add) {
+      var d = new Date();
+      d.setDate(d.getDate() + add);
+      return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2);
+    };
+    eta.textContent = 'Очікується ' + dm(54) + '-' + dm(69);
+  }
+
   /* selected model: models list, receipt, dock */
   var current = '3';
   function setModel(id) {
     var m = byId(id);
     current = m.id;
     $$('.rcpt-tabs button').forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute('data-m') === m.id ? 'true' : 'false'); });
-    var name = 'Генератор ' + m.kw + ' кВт, ' + m.start;
-    $('#rName').textContent = name;
-    $('#rPrice').textContent = uah(m.price);
-    $('#rSum').textContent = uah(m.price + SHIP);
+    $('#rStart').textContent = m.start;
+    $('#rKw').textContent = m.kw + nbsp + 'кВт';
     $('#rLink').href = m.url;
     $('#dockKw').textContent = m.kw + ' кВт';
-    $('#dockPr').textContent = uah(m.price) + ' + доставка';
+    $('#dockSt').textContent = m.start;
     $('#dockLink').href = m.url;
   }
   $$('.rcpt-tabs button').forEach(function (b) {
@@ -245,7 +253,6 @@
     pick.classList.toggle('warn', none || tight);
     $('#pickKw').textContent = rec.kw + ' кВт';
     $('#pickStart').textContent = rec.start;
-    $('#pickPrice').textContent = uah(rec.price);
     $('#pickLink').href = rec.url;
     var k, why;
     if (!on.length) {

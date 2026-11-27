@@ -5,15 +5,15 @@
   var hdr = document.getElementById('hdr');
   var mbar = document.getElementById('mbar');
   var hero = document.getElementById('top');
-  var tsina = document.getElementById('tsina');
+  var order = document.getElementById('zamovyty');
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     hdr.classList.toggle('is-solid', y > 40);
     if (mbar && hero) {
       var past = y > hero.offsetTop + hero.offsetHeight - 120;
-      var r = tsina ? tsina.getBoundingClientRect() : null;
-      var atPrice = r && r.top < window.innerHeight && r.bottom > 0;
-      mbar.classList.toggle('show', past && !atPrice);
+      var r = order ? order.getBoundingClientRect() : null;
+      var atOrder = r && r.top < window.innerHeight && r.bottom > 0;
+      mbar.classList.toggle('show', past && !atOrder);
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true });

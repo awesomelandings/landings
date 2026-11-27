@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  var TRACK = 'https://rzekl.com/g/1e8d114494d1fa759ae116525dc3e8/?ulp=';
   var ITEM = 'https://www.aliexpress.com/item/1005012932516408.html';
   var VARIANTS = [
     { v: 2800, nom: 2500, peak: 2800, tank: 6.5, sku: '12000059751493173' },
@@ -17,7 +18,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   function skuUrl(sku) {
-    return ITEM + '?pdp_ext_f=' + encodeURIComponent('{"sku_id":"' + sku + '"}');
+    return TRACK + encodeURIComponent(ITEM) + '?pdp_ext_f=' + encodeURIComponent('{"sku_id":"' + sku + '"}');
   }
   function fmtInt(n) {
     n = Math.round(n);

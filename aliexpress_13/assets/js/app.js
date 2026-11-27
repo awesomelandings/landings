@@ -6,7 +6,7 @@
   var hdr = document.getElementById('hdr');
   var dock = document.getElementById('dock');
   var hero = document.querySelector('.hero');
-  var order = document.getElementById('cina');
+  var order = document.getElementById('zamovyty');
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     hdr.classList.toggle('is-down', y > 40);
